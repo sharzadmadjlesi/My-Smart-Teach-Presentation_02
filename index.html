@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Smart Teach - Platform Overview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden; 
+            background: #ffffff;
+        }
+        .slide-container { width: 100vw; height: 100vh; position: relative; display: flex; overflow: hidden; }
+        .slide { 
+            min-width: 100vw; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 5rem 6rem;
+            position: absolute; 
+            left: 0; 
+            opacity: 0; 
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .slide.active { opacity: 1; pointer-events: auto; }
+        
+        /* Professional color palette */
+        .bg-dark { background: #1a1a2e; color: #ffffff; }
+        .bg-white { background: #ffffff; color: #1a1a2e; }
+        .bg-light { background: #f8f9fa; color: #1a1a2e; }
+        .bg-primary { background: linear-gradient(135deg, #170a38 0%, #553C9A 100%); color: white; }
+        .bg-accent { background: linear-gradient(45deg, #170a38 0%, #553C9A 100%); color: white; }
+        
+        /* Typography */
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 700; 
+            margin-bottom: 1.5rem; 
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        h2 { 
+            font-size: 2.5rem; 
+            font-weight: 600; 
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        h3 { 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+            margin-bottom: 0.75rem;
+        }
+        p { 
+            font-size: 1.25rem; 
+            line-height: 1.7; 
+            margin-bottom: 1rem;
+        }
+        .tagline {
+            font-size: 1.5rem;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        
+        /* Logo */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0rem;
+        }
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6B46C1;
+        }
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #3182CE;
+        }
+        
+        /* Layouts */
+        .content-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 1000px;
+        }
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            max-width: 1100px;
+            width: 100%;
+        }
+        
+        /* Stats */
+        .stats-row {
+            display: flex;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem 2.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Problem cards */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .problem-card {
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #DC2626;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .problem-card h3 {
+            color: #DC2626;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .problem-card p {
+            font-size: 1rem;
+            color: #4A5568;
+            margin: 0;
+        }
+        
+        /* Workflow */
+        .workflow {
+            display: flex;
+            align-items: stretch;
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .workflow-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .workflow-number {
+            position: absolute;
+            top: -15px;
+            left: 2rem;
+            width: 45px;
+            height: 45px;
+            background: #6B46C1;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(107,70,193,0.3);
+        }
+        .workflow-icon {
+            font-size: 2.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+        .workflow-card h3 {
+            color: #6B46C1;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .workflow-card p {
+            font-size: 1rem;
+            color: #4A5568;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .workflow-features {
+            list-style: none;
+            margin-top: 1rem;
+            padding: 0;
+        }
+        .workflow-features li {
+            font-size: 0.95rem;
+            color: #2D3748;
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .workflow-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48BB78;
+            font-weight: bold;
+        }
+        
+        /* Features list */
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .feature-content h3 {
+            color: #2D3748;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .feature-content p {
+            font-size: 1rem;
+            color: #4A5568;
+            margin: 0;
+        }
+        
+        /* Impact metrics */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            margin-top: 3rem;
+        }
+        .impact-card {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .impact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6B46C1;
+            margin-bottom: 0.5rem;
+        }
+        .impact-label {
+            font-size: 1rem;
+            color: #2D3748;
+            font-weight: 500;
+        }
+        
+        /* Value propositions */
+        .value-props {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .value-card {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 5px solid #6B46C1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .value-card h3 {
+            color: #6B46C1;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .value-card p {
+            font-size: 1.1rem;
+            color: #2D3748;
+            margin: 0;
+        }
+        
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: #6B46C1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(107,70,193,0.3);
+        }
+        .nav-btn:hover {
+            background: #553C9A;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(107,70,193,0.4);
+        }
+        .nav-btn:disabled {
+            background: #CBD5E0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2.5rem;
+            background: rgba(26, 26, 46, 0.9);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            z-index: 1000;
+        }
+        
+        /* Emphasis */
+        .highlight {
+            color: #6B46C1;
+            font-weight: 600;
+        }
+        .highlight-white {
+            color: #ffffff;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 1024px) {
+            .slide { padding: 3rem 4rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .problem-grid, .features-list, .impact-grid { grid-template-columns: 1fr; }
+            .workflow { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active bg-primary">
+            <div class="content-center">
+                <div class="logo-container " style="margin-bottom:2rem">
+                    <span class="logo-text" style="color: white;"> ✦ My</span>
+                    <span class="logo-icon"></span>
+                    <span class="logo-text" style="color: white;">Smart Teach</span>
+                </div>
+                <h2 style="margin-bottom:2rem">AI-Powered Assessment & Teaching Platform</h2>
+                <p class="tagline">The complete solution to transform teacher workload,<br/>enhance student learning, and revolutionize UK education</p>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">Time Saved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Consistent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">UK</div>
+                        <div class="stat-label">Curriculum</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Critical Problem -->
+        <div class="slide bg-accent">
+            <div class="content-left">
+                <h2>The Teacher Workload Crisis</h2>
+                <p style="font-size: 1.3rem; color: light; margin-bottom: 2rem;">UK teachers are leaving the profession at unprecedented rates. The primary driver? Unsustainable workload.</p>
+                <div class="problem-grid">
+                    <div class="problem-card">
+                        <h3>⏰ 10+ Hours Weekly on Marking</h3>
+                        <p>Teachers spend more time marking than teaching, leading to burnout and reduced job satisfaction.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>📉 Teacher Retention Crisis</h3>
+                        <p>30% of teachers leave within 5 years. Workload is cited as the primary reason.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>❌ Inconsistent Feedback</h3>
+                        <p>Quality of marking varies when teachers are exhausted, impacting student learning.</p>
+                    </div>
+                    <div class="problem-card">
+                        <h3>📊 Limited Analytics</h3>
+                        <p>Difficult to track patterns, identify learning gaps, and provide targeted interventions at scale.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 3rem; padding: 2rem; background: #FEF2F2; border-left: 4px solid #DC2626; border-radius: 6px;">
+                    <p style="font-size: 1.3rem; color: #991B1B; font-weight: 600; margin: 0;">
+                        "Generic AI tools promise solutions but create more problems: inconsistent results, no data persistence, security concerns, and no curriculum alignment."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: How My Smart Teach Works -->
+        <div class="slide bg-primary">
+            <div class="content-left">
+                <h2>How My Smart Teach Works</h2>
+                <p style="font-size: 1.3rem; color: light; margin-bottom: 1rem;">A unified platform that connects preparation, assessment, and analysis into one seamless workflow.</p>
+                <div class="workflow">
+                    <div class="workflow-card">
+                        <div class="workflow-number">1</div>
+                        <div class="workflow-icon">📚</div>
+                        <h3>Prepare</h3>
+                        <p>Create lesson materials in minutes, not hours.</p>
+                        <ul class="workflow-features">
+                            <li>Generate custom questions aligned to curriculum</li>
+                            <li>Create presentation slides instantly</li>
+                            <li>Build detailed marking rubrics</li>
+                            <li>All materials UK curriculum-compliant</li>
+                        </ul>
+                    </div>
+                    <div class="workflow-card">
+                        <div class="workflow-number">2</div>
+                        <div class="workflow-icon">✅</div>
+                        <h3>Assess</h3>
+                        <p>Upload student work and receive AI-powered marking.</p>
+                        <ul class="workflow-features">
+                            <li>Upload exam papers or homework</li>
+                            <li>AI marks accurately using your mark scheme</li>
+                            <li>Detailed feedback for each question</li>
+                            <li>Teacher reviews and approves grades</li>
+                        </ul>
+                    </div>
+                    <div class="workflow-card">
+                        <div class="workflow-number">3</div>
+                        <div class="workflow-icon">📊</div>
+                        <h3>Analyse</h3>
+                        <p>Gain actionable insights into every student.</p>
+                        <ul class="workflow-features">
+                            <li>Track individual student progress</li>
+                            <li>Identify learning gaps across classes</li>
+                            <li>Evidence for departmental reviews</li>
+                            <li>Data-driven intervention strategies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Assessment Module - The Core Innovation -->
+        <div class="slide bg-accent">
+            <div class="content-center">
+                <h2>Assessment Module: The Core Innovation</h2>
+                <p class="tagline">First in UK education to automate marking with <span class="highlight-white">patent-pending AI technology</span></p>
+                <div class="features-list" style="margin-top: 3rem;">
+                    <div class="feature-item" style="background: rgba(255,255,255,0.95);">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <h3>Minutes, Not Hours</h3>
+                            <p>What takes 10+ hours now takes minutes. Upload assignments, receive accurate marking instantly.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="background: rgba(255,255,255,0.95);">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-content">
+                            <h3>Detailed, Specific Feedback</h3>
+                            <p>Not generic comments. Individual feedback for each student, each question, every time.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="background: rgba(255,255,255,0.95);">
+                        <div class="feature-icon"  style="    color: black;">✓</div>
+                        <div class="feature-content">
+                            <h3>Teacher Always in Control</h3>
+                            <p>Review AI suggestions, adjust grades, add comments. You have the final say.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="background: rgba(255,255,255,0.95);">
+                        <div class="feature-icon">💾</div>
+                        <div class="feature-content">
+                            <h3>Everything Saved & Organized</h3>
+                            <p>All marking, feedback, and analytics permanently saved by class and student.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" style="margin-top: 3rem; padding: 2.5rem;">
+                    <p style="font-size: 1.5rem; margin: 0;">"Reflective Consensus" AI: Multiple agents collaborate to deliver the most accurate assessment results</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Why Schools Need This NOW -->
+        <div class="slide bg-primary">
+            <div class="content-center">
+                <h2>Why Schools Need My Smart Teach</h2>
+                <div class="value-props">
+                    <div class="value-card">
+                        <h3>💰 Operational Efficiency & Cost Savings</h3>
+                        <p>Save thousands of teacher hours annually. Reduce administrative burden by 80%+. Better resource allocation. Improved teacher retention means lower recruitment costs.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>👥 Teacher Wellbeing & Retention</h3>
+                        <p>Address the primary cause of teacher burnout: workload. Give teachers time back for what matters—actual teaching. Improve job satisfaction and reduce turnover.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>📈 Enhanced Student Outcomes</h3>
+                        <p>More time for personalized instruction. Data-driven interventions based on actual learning gaps. Consistent, detailed feedback accelerates learning. Evidence of progress for Ofsted.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>🛡️ GDPR-Compliant & Secure</h3>
+                        <p>Unlike generic AI tools, your data stays under your control. Private school instance. Full UK data protection compliance. Ethical AI designed specifically for education.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Measurable Impact -->
+        <div class="slide bg-accent">
+            <div class="content-center">
+                <h2>Measurable Impact on Your School</h2>
+                <p style="font-size: 1.3rem; color: light; margin-bottom: 1rem;">Based on University of Birmingham research and pilot testing</p>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-icon">⏱️</div>
+                        <div class="impact-number">80%+</div>
+                        <div class="impact-label">Time saved on marking</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">From 10+ hours per week to minutes</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon" style="    color: black;">✓</div>
+                        <div class="impact-number">100%</div>
+                        <div class="impact-label">Consistency in feedback</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">No variation due to fatigue or time pressure</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">👁️</div>
+                        <div class="impact-number">360°</div>
+                        <div class="impact-label">Student insights</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">Complete visibility into learning progress</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon"style="    color: black;">🇬🇧</div>
+                        <div class="impact-number">100%</div>
+                        <div class="impact-label">UK curriculum aligned</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">Built specifically for UK education standards</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">🔒</div>
+                        <div class="impact-number">GDPR</div>
+                        <div class="impact-label">Fully compliant</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">Your data, your control, always secure</p>
+                    </div>
+                    <div class="impact-card">
+                        <div class="impact-icon">🎯</div>
+                        <div class="impact-number">24/7</div>
+                        <div class="impact-label">AI Teaching Assistant</div>
+                        <p style="font-size: 0.95rem; color: #4A5568; margin-top: 1rem;">Always available to support your teachers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: What Makes Us Different -->
+        <div class="slide bg-primary">
+            <div class="content-left">
+                <h2>What Sets My Smart Teach Apart</h2>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🔬</div>
+                        <div class="feature-content">
+                            <h3>Research-Validated</h3>
+                            <p>Built on comprehensive research with 600+ UK institutions. University of Birmingham academic validation.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⭐</div>
+                        <div class="feature-content">
+                            <h3>Patent-Pending Innovation</h3>
+                            <p>"Reflective Consensus" technology: Multiple AI agents collaborate for unmatched accuracy.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🇬🇧</div>
+                        <div class="feature-content">
+                            <h3>Purpose-Built for UK Education</h3>
+                            <p>Not adapted generic AI. Designed from the ground up for UK curriculum and teaching standards.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👨‍🏫</div>
+                        <div class="feature-content">
+                            <h3>Created by Educators</h3>
+                            <p>Built by people who've stood in your teachers' shoes. We understand the challenges intimately.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-content">
+                            <h3>Security by Design</h3>
+                            <p>Private school instances. Full GDPR compliance. Your data never leaves your control or trains other AI.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔗</div>
+                        <div class="feature-content">
+                            <h3>Seamless Integration</h3>
+                            <p>Works with your existing school systems. MIS integration available. No disruption to current workflows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Founding Partner Program -->
+        <div class="slide bg-accent">
+            <div class="content-center">
+                <h2>Exclusive Founding Partner Program</h2>
+                <p class="tagline">Limited to 20 forward-thinking UK schools</p>
+                <div class="stats-row" style="margin: 3rem 0;">
+                    <div class="stat-card" style="border: 2px solid rgba(255,255,255,0.3);">
+                        <h3 style="color: white; font-size: 1.3rem; margin-bottom: 1rem;">✓ Free Access</h3>
+                        <p style="margin: 0; font-size: 1.1rem;">January - July 2026<br/>Complete platform access</p>
+                    </div>
+                    <div class="stat-card" style="border: 2px solid rgba(255,255,255,0.3);">
+                        <h3 style="color: white; font-size: 1.3rem; margin-bottom: 1rem;">✓ Shape the Future</h3>
+                        <p style="margin: 0; font-size: 1.1rem;">Direct input on features<br/>Priority support</p>
+                    </div>
+                    <div class="stat-card" style="border: 2px solid rgba(255,255,255,0.3);">
+                        <h3 style="color: white; font-size: 1.3rem; margin-bottom: 1rem;">✓ 50% Lifetime Discount</h3>
+                        <p style="margin: 0; font-size: 1.1rem;">Permanent discount<br/>if you continue</p>
+                    </div>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 2rem; border-radius: 8px; backdrop-filter: blur(10px); max-width: 800px;">
+                    <p style="font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem;">No risk. No contracts. No obligations.</p>
+                    <p style="font-size: 1.2rem; margin: 0;">If it doesn't transform your teachers' workload, walk away having lost nothing.</p>
+                </div>
+                <p style="margin-top: 2rem; font-size: 1.3rem; font-weight: 600;">Application Deadline: <span class="highlight-white">December 6th, 2025</span></p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Call to Action -->
+        <div class="slide bg-primary">
+            <div class="content-center">
+                <div class="logo-container">
+                    <span class="logo-text" style="color: white;">✦ My</span>
+                    <span class="logo-icon"></span>
+                    <span class="logo-text" style="color: white;">Smart Teach</span>
+                </div>
+                <h2 style="margin-top: 2 rem; margin-bottom:0">Transform Your School Today</h2>
+                <p style="font-size: 1.5rem; opacity: 0.9; margin: 2rem 0;">Give your teachers the gift of time.<br/>Give your students the benefit of data-driven teaching.</p>
+                <div style="background: rgba(107,70,193,0.2); padding: 3rem; border-radius: 12px; border: 2px solid #6B46C1; max-width: 700px; margin: 3rem 0;">
+                    <h3 style="font-size: 1.8rem; color: #ffffff; margin-bottom: 1.5rem;">Next Steps</h3>
+                    <p style="font-size: 1.2rem; text-align: left; line-height: 2;">
+                        <strong>1.</strong> Schedule a personalized demo for your leadership team<br/>
+                        <strong>2.</strong> Pilot with your most innovative teachers<br/>
+                        <strong>3.</strong> Join the Founding Partner Program before December 6th<br/>
+                        <strong>4.</strong> Begin transformation in January 2026
+                    </p>
+                </div>
+                <div style="margin-top: 3rem;">
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem; margin-top:-4rem">📧 info@mysmartteach.com</p>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">📱 +44 7917 990 905</p>
+                    <p style="font-size: 1.2rem;">🌐 www.mysmartteach.com</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">9</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn" onclick="prevSlide()">← Previous</button>
+        <button class="nav-btn" id="next-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) { showSlide(currentSlide + 1); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) { showSlide(currentSlide - 1); }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
